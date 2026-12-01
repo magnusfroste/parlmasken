@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pärlmasken – mönster, räkna och logik</title>
+  <meta name="description" content="Styr masken och ät pärlor! Vilken färg kommer sen i mönstret? Gör masken till precis tio. Ät bara det som följer regeln.">
+  <meta name="theme-color" content="#7a4a22">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+<script src="/.shipholm/pwa.js" defer></script></head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+    <section class="screen" id="home">
+      <div class="hello"><img src="kotten/hej.svg" alt="Kotten vinkar"><div><h1>Pärlmasken</h1>
+      <p class="lead">Styr masken och ät pärlor! Vilken färg kommer sen i mönstret? Gör masken till precis tio. Ät bara det som följer regeln.</p></div></div>
+      <div class="stations"><button class="station" data-go="monster" type="button"><span class="emoji">🔴</span><b>Mönster</b><small>vilken färg kommer sen?</small><i id="star-monster"></i></button><button class="station" data-go="vaxer" type="button"><span class="emoji">📈</span><b>Växande mönster</b><small>mönstret blir längre</small><i id="star-vaxer"></i></button><button class="station" data-go="rakna" type="button"><span class="emoji">🔟</span><b>Räkna till tio</b><small>gör masken precis rätt</small><i id="star-rakna"></i></button><button class="station" data-go="logik" type="button"><span class="emoji">🧠</span><b>Regler</b><small>ät bara det som stämmer</small><i id="star-logik"></i></button><button class="station" data-go="quiz" type="button"><span class="emoji">🏆</span><b>Utmaning</b><small>sex mönsterfrågor</small><i id="star-quiz"></i></button></div>
+      <p class="fine">Styr med vänster tumme (eller piltangenterna), spurta med höger tumme (eller mellanslag). Gratis, utan konto och utan reklam.</p>
+      <div class="fine credit rost-attribution"><p>Röst: OmniVoice (k2-fsa, CC BY-NC) · lokal och privat AI på autoversio.ai</p><details class="rost-licens"><summary>Licenser</summary><p>Voice: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved. Transkribering: Whisper, kört lokalt och privat på autoversio.ai.</p></details></div>
+    </section>
+    <section class="screen" id="monster" hidden>
+      <h2>Mönster <span class="count" id="monster-level"></span></h2>
+      <p class="task hud" id="monster-hud"></p>
+      <div class="field"><canvas id="monster-canvas" aria-label="Spelplanen: styr masken med vänster tumme, spurta med höger"></canvas></div>
+      <p class="feedback" id="monster-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="vaxer" hidden>
+      <h2>Växande mönster <span class="count" id="vaxer-level"></span></h2>
+      <p class="task hud" id="vaxer-hud"></p>
+      <div class="field"><canvas id="vaxer-canvas" aria-label="Spelplanen: styr masken med vänster tumme, spurta med höger"></canvas></div>
+      <p class="feedback" id="vaxer-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="rakna" hidden>
+      <h2>Räkna till tio <span class="count" id="rakna-level"></span></h2>
+      <p class="task hud" id="rakna-hud"></p>
+      <div class="field"><canvas id="rakna-canvas" aria-label="Spelplanen: styr masken med vänster tumme, spurta med höger"></canvas></div>
+      <p class="feedback" id="rakna-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="logik" hidden>
+      <h2>Regler <span class="count" id="logik-level"></span></h2>
+      <p class="task hud" id="logik-hud"></p>
+      <div class="field"><canvas id="logik-canvas" aria-label="Spelplanen: styr masken med vänster tumme, spurta med höger"></canvas></div>
+      <p class="feedback" id="logik-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="quiz" hidden>
+      <h2>Quiz <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
