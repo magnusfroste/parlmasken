@@ -35,9 +35,23 @@ const G = game({ id: 'parlmasken', stations: [
   { id: 'quiz', bank: BANK, n: 6 },
 ] });
 const { feedback, finish, tone, cleanups, store } = G;
-const voice = (() => { let last = 0; return (id, force) => {
+/* a voice line is never cut off and never talks over another: a new one waits for its turn
+   (at most 2 wait, the oldest is dropped, the same line is not queued twice in a row) */
+const voice = (() => { let last = 0, cur = null, curId = null, t0 = 0, queue = [];
+  const idle = () => !cur || cur.ended || (cur.paused && performance.now() - t0 > 1000);
+  const start = (id) => { try { const a = new Audio(`ljud/${id}.mp3`); cur = a; curId = id; t0 = performance.now();
+    const next = () => { if (cur !== a) return; cur = null; curId = null; const n = queue.shift(); if (n && store.get('sound', true)) start(n); };
+    a.addEventListener('ended', next); a.addEventListener('error', next); a.play().catch(() => setTimeout(next, 0)); } catch { /* no audio */ } };
+  const f = (id, force) => {
   if (!store.get('sound', true)) return; const now = performance.now(); if (!force && now - last < 1800) return; last = now;
-  try { const a = new Audio(`ljud/${id}.mp3`); a.play().catch(() => {}); } catch { /* no audio */ } }; })();
+  if (idle()) { queue = []; start(id); return; }
+  const prev = queue.length ? queue[queue.length - 1] : curId; if (prev === id) return;
+  queue.push(id); if (queue.length > 2) queue.shift(); };
+  /* leaving a game for the menu stops the line and empties the queue */
+  f.stop = () => { queue = []; if (cur) { try { cur.pause(); } catch { /* no audio */ } } cur = null; curId = null; };
+  return f; })();
+$('back').addEventListener('click', () => voice.stop());
+$('sound').addEventListener('click', () => { if (!store.get('sound', true)) voice.stop(); });
 document.querySelectorAll('[data-go="quiz"]').forEach((b) => b.addEventListener('click', () => voice('quiz', true)));
 
 function play(world) {
